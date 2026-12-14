@@ -1,5 +1,5 @@
 import Default from "../assets/avatar/default.webp";
-import DI3ZZQA from "../assets/avatar/DI3ZZQA.png";
+import di3zzqa from "../assets/avatar/di3zzqa.png";
 
 export const PROPUESTA_VALOR = [
   {
@@ -73,7 +73,7 @@ export const RESENAS_DATA = {
     {
       id: "res-3",
       name: "DI3ZZ QA",
-      avatar: DI3ZZQA,
+      avatar: di3zzqa,
       texto:
         "No conocía este lugar, pero la verdad quede sorprendido por la ambientacion de lugar, la buena comida, la buena musica, bandas en vivo y muy buen servicio, recomendable",
     },
