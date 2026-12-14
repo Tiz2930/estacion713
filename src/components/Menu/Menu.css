@@ -1,6 +1,6 @@
 .menu-screen {
     min-height: calc(100vh - 80px);
-    padding: 50px 16px 64px;
+    padding: 110px 16px 64px;
     background-color: var(--bg-main);
     color: var(--text-primary);
 
