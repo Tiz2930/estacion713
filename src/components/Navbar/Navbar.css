@@ -1,12 +1,17 @@
 .navbar {
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     width: 100%;
-    z-index: 100;
-    background-color: transparent;
-    transition: background-color 0.2s ease;
+    z-index: 1000;
+    background-color: color-mix(in srgb, var(--bg-main) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Toma el color de fondo solo cuando el menú está abierto */
+/* Toma el color de fondo sólido cuando el menú móvil está abierto */
 .navbar.active,
 .navbar:has(.navbar-menu.active) {
     background-color: var(--bg-surface);
@@ -68,6 +73,11 @@
     color: var(--accent-primary-hover);
 }
 
+.navbar-links a.active-link {
+    color: var(--accent-primary);
+    font-weight: var(--fw-semibold);
+}
+
 .navbar-redes {
     grid-column: 3;
     justify-self: end;
@@ -110,16 +120,7 @@
 .navbar-btn:hover,
 .navbar-btn:focus-visible {
     background-color: transparent;
-    color: var(--text-primary);
-}
-
-.navbar-links a {
-    transition: color 0.2s ease;
-}
-
-.navbar-links a.active-link {
-    color: #f59e0b;
-    font-weight: 600;
+    color: var(--accent-primary-hover);
 }
 
 /* ==========================================================================
@@ -141,7 +142,6 @@
         justify-content: center;
     }
 
-    /* En flujo normal y sin fondo propio: el fondo lo pone .navbar al abrirse */
     .navbar-menu {
         display: none;
         position: absolute;
@@ -153,8 +153,9 @@
         gap: 16px;
         padding: 16px;
         background-color: var(--bg-surface);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-        z-index: 100;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        z-index: 1000;
     }
 
     .navbar-menu.active {

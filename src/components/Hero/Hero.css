@@ -1,8 +1,8 @@
 .hero {
-    position: relative;
-    min-height: calc(100svh - 70px);
+    min-height: 100svh;
     width: 100%;
-    padding: 64px 20px;
+    padding: 96px 20px 64px;
+    scroll-margin-top: 72px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -13,12 +13,10 @@
     /* Velo oscuro + brillo ámbar sutil sobre la imagen de fondo */
     background-image:
         radial-gradient(circle at 50% 60%, rgba(217, 138, 43, 0.14) 0%, transparent 65%),
-        linear-gradient(
-            to bottom,
+        linear-gradient(to bottom,
             rgba(21, 21, 24, 0.72) 0%,
             rgba(21, 21, 24, 0.62) 50%,
-            rgba(21, 21, 24, 0.95) 100%
-        ),
+            rgba(21, 21, 24, 0.95) 100%),
         url("../../assets/Fondo.webp");
 
     background-position: center;
@@ -71,6 +69,29 @@
     flex-direction: column;
     align-items: center;
     gap: 14px;
+}
+
+.hero-line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 4px;
+}
+
+.hero-line-in {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(105%);
+    animation: heroRevealUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+    will-change: transform, opacity;
+}
+
+.hero-eyebrow.hero-line-in,
+.hero-description.hero-line-in,
+.hero-actions.hero-line-in {
+    transform: translateY(16px);
+    animation: heroSoftUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
 }
 
 .hero-title-light {
@@ -157,11 +178,35 @@
     display: none;
 }
 
+@keyframes heroRevealUp {
+    0% {
+        opacity: 0;
+        transform: translateY(105%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroSoftUp {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (max-width: 768px) {
     .hero {
-        min-height: calc(100svh - 70px);
+        min-height: 100svh;
         justify-content: center;
-        padding: 40px 20px;
+        padding: 88px 20px 48px;
     }
 
     .hero-text {
@@ -215,6 +260,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero-line-in {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
     .btn-primary,
     .btn-secondary {
         transition: none;

@@ -6,9 +6,10 @@ import "./Navbar.css";
 const navbarlinks = [
   { id: 1, title: "Inicio", to: "/", hash: "#inicio" },
   { id: 2, title: "Menú", to: "/menu", hash: "" },
-  { id: 3, title: "Shows", to: "/", hash: "#shows" },
-  { id: 4, title: "Horarios y ubicación", to: "/", hash: "#hora-ubi" },
-  { id: 5, title: "Reservas", to: "/", hash: "#reservas" },
+  { id: 3, title: "Promos", to: "/", hash: "#promos" },
+  { id: 4, title: "Shows", to: "/", hash: "#shows" },
+  { id: 5, title: "Horarios y ubicación", to: "/", hash: "#hora-ubi" },
+  { id: 6, title: "Reservas", to: "/", hash: "#reservas" },
 ];
 
 const navBarRedes = [
@@ -16,15 +17,33 @@ const navBarRedes = [
   { id: 2, title: "WhatsApp", link: "https://wa.me/2284232233", icon: "bi bi-whatsapp" },
 ];
 
-const sectionIds = ["inicio", "shows", "hora-ubi", "reservas"];
+const sectionIds = ["inicio", "promos", "shows", "hora-ubi", "reservas"];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#inicio");
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    if (hash && hash !== "#inicio") {
+      const timer = setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+          setActiveSection(hash);
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setActiveSection("#inicio");
+  }, [pathname, hash]);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -67,6 +86,12 @@ const Navbar = () => {
   const handleLinkClick = (item) => {
     closeMenu();
 
+    if (item.hash === "#inicio" && pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("#inicio");
+      return;
+    }
+
     if (item.to === "/" && item.hash && pathname === "/") {
       const target = document.querySelector(item.hash);
       if (target) {
@@ -76,7 +101,9 @@ const Navbar = () => {
       return;
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (item.to === "/menu") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -104,28 +131,27 @@ const Navbar = () => {
           <i className={isOpen ? "bi bi-x-lg" : "bi bi-list"}></i>
         </button>
 
-        <nav
-          className={`navbar-menu ${isOpen ? "active" : ""}`}
-          aria-label="Navegacion principal"
-        >
-          <ul className="navbar-links">
-            {navbarlinks.map((item) => {
-              const destination = item.hash ? `${item.to}${item.hash}` : item.to;
-              const active = isItemActive(item);
+        <div className={`navbar-menu ${isOpen ? "active" : ""}`}>
+          <nav className="navbar-nav" aria-label="Navegacion principal">
+            <ul className="navbar-links">
+              {navbarlinks.map((item) => {
+                const destination = item.hash ? `${item.to}${item.hash}` : item.to;
+                const active = isItemActive(item);
 
-              return (
-                <li key={item.id}>
-                  <Link
-                    to={destination}
-                    className={active ? "active-link" : ""}
-                    onClick={() => handleLinkClick(item)}
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                return (
+                  <li key={item.id}>
+                    <Link
+                      to={destination}
+                      className={active ? "active-link" : ""}
+                      onClick={() => handleLinkClick(item)}
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
           <ul className="navbar-redes">
             {navBarRedes.map((red) => (
@@ -142,7 +168,7 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
       </div>
     </div>
   );

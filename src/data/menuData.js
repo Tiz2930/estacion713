@@ -1,4 +1,4 @@
-import cerveza from "../assets/cerveza.png";
+import cerveza from "../assets/Menu/Cervezas/cerveza.png";
 
 export const CATEGORIES = [
   { id: "birras", label: "Birras", note: "Artesanal tirada y latas", featured: true },
