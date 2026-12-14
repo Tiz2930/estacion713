@@ -1,0 +1,181 @@
+.navbar {
+    position: relative;
+    width: 100%;
+    z-index: 100;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+/* Toma el color de fondo solo cuando el menú está abierto */
+.navbar.active,
+.navbar:has(.navbar-menu.active) {
+    background-color: var(--bg-surface);
+}
+
+/* Desktop: 3 columnas -> logo izquierda, links centro, redes derecha */
+.navbar-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar-logo {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+}
+
+.navbar-logo img {
+    height: 45px;
+    width: auto;
+    display: block;
+}
+
+/* display: contents hace que .navbar-links y .navbar-redes participen
+   directamente del grid de .navbar-inner en desktop */
+.navbar-menu {
+    display: contents;
+}
+
+.navbar-links {
+    grid-column: 2;
+    justify-self: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a:focus-visible {
+    color: var(--accent-primary-hover);
+}
+
+.navbar-redes {
+    grid-column: 3;
+    justify-self: end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar-redes a {
+    color: var(--text-primary);
+    font-size: var(--text-lg);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-redes a:hover,
+.navbar-redes a:focus-visible {
+    color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.navbar-btn {
+    display: none;
+    border: none;
+    background-color: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-xl);
+    line-height: 1;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-btn:hover,
+.navbar-btn:focus-visible {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+.navbar-links a {
+    transition: color 0.2s ease;
+}
+
+.navbar-links a.active-link {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   RESPONSIVE (MOBILE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar-inner {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+    }
+
+    .navbar-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* En flujo normal y sin fondo propio: el fondo lo pone .navbar al abrirse */
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px;
+        background-color: var(--bg-surface);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        z-index: 100;
+    }
+
+    .navbar-menu.active {
+        display: flex;
+    }
+
+    .navbar-links {
+        width: 100%;
+        grid-column: auto;
+        justify-self: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .navbar-redes {
+        width: 100%;
+        grid-column: auto;
+        justify-self: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+        justify-content: flex-start;
+    }
+}

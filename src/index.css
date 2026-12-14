@@ -1,0 +1,128 @@
+:root {
+  /* ==========================================================================
+     TIPOGRAFÍA (Familias, escalas, pesos y métricas)
+     ========================================================================== */
+
+  /* Display: Títulos hero, números destacados o acentos artesanales tipo logo.
+     Usar en tamaños grandes y cortos para que no canse la vista. */
+  --font-display: 'Rye', Georgia, serif;
+
+  /* Editorial / Encabezados de sección: Subtítulos, nombres de categorías de carta
+     (ej. "Cervezas tiradas", "Hamburguesas", "Promos") y etiquetas con estilo. */
+  --font-heading: 'Cinzel', Georgia, serif;
+
+  /* Cuerpo y UI: Descripciones, párrafos, botones, inputs, navbar y textos largos.
+     Prioriza legibilidad limpia en desktop y mobile. */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Pesos tipográficos estándar */
+  --fw-regular: 400;
+  /* Descripciones de platos/cervezas y textos secundarios */
+  --fw-medium: 500;
+  /* Textos de interfaz, ítems de menú y navegación */
+  --fw-semibold: 600;
+  /* Botones, etiquetas, badges y títulos de tarjeta */
+  --fw-bold: 700;
+  /* Precios destacados, CTAs clave y encabezados fuertes */
+
+  /* Escala tipográfica fluida (mobile -> desktop) */
+  --text-xs: 0.75rem;
+  /* 12px: badges, tags de estilo (IPA, Stout), notas al pie */
+  --text-sm: 0.875rem;
+  /* 14px: metadatos (ABV, IBU, horarios), labels de formulario */
+  --text-base: 1rem;
+  /* 16px: texto base de lectura y descripciones principales */
+  --text-lg: 1.125rem;
+  /* 18px: bajadas de sección, nombres de ítem en la carta */
+  --text-xl: 1.5rem;
+  /* 24px: títulos de tarjetas o bloques secundarios */
+  --text-2xl: 2rem;
+  /* 32px: títulos de sección (ej. "La Carta", "Nosotros") */
+  --text-hero: clamp(2.25rem, 5vw, 4rem);
+  /* Título principal del hero adaptable */
+
+  /* Interlineado y espaciado entre letras */
+  --leading-tight: 1.15;
+  /* Títulos grandes y display */
+  --leading-snug: 1.35;
+  /* Subtítulos y títulos de tarjeta */
+  --leading-normal: 1.6;
+  /* Párrafos y descripciones cómodas de leer */
+  --tracking-tight: -0.02em;
+  /* Ajuste sutil en sans-serif grande */
+  --tracking-wide: 0.08em;
+  /* Mayúsculas cortas, categorías y etiquetas */
+
+  /* ==========================================================================
+     FONDOS Y SUPERFICIES (Base oscura cálida alineada al logo)
+     ========================================================================== */
+
+  /* Fondo principal del sitio: base oscura cálida (evita el negro puro #000). */
+  --bg-main: #151518;
+
+  /* Superficie de tarjetas, bloques de carta, secciones alternadas y modales. */
+  --bg-surface: #1e1e24;
+
+  /* Superficie elevada: hover de tarjetas, dropdowns, inputs activos o tooltips. */
+  --bg-elevated: #26262e;
+
+  /* ==========================================================================
+     TEXTOS (Contraste cuidado sobre fondos oscuros)
+     ========================================================================== */
+
+  /* Texto principal y títulos: tono crema/hueso del logo para máxima lectura. */
+  --text-primary: #efe7d8;
+
+  /* Texto secundario: descripciones de cervezas/platos, subtítulos y horarios. */
+  --text-secondary: #b8b0a2;
+
+  /* Texto atenuado: placeholders, notas secundarias o datos menos prioritarios. */
+  --text-muted: #8a8275;
+
+  /* ==========================================================================
+     ACENTOS DE MARCA (Ámbar de cerveza + bronce del logo)
+     ========================================================================== */
+
+  /* Color principal de acción: botones CTA ("Ver carta", "Reservar"), destacados
+     y elementos interactivos clave. */
+  --accent-primary: #d98a2b;
+
+  /* Estado hover/active del acento principal para dar feedback visual claro. */
+  --accent-primary-hover: #e59a3c;
+
+  /* Bronce artesanal del logo: bordes sutiles decorativos, detalles y acentos sobrios. */
+  --accent-bronze: #9c7a54;
+
+  /* ==========================================================================
+     BORDES Y ESTADOS
+     ========================================================================== */
+
+  /* Bordes finos para cards, separadores y campos de formulario sin saturar. */
+  --border-subtle: #2d2d36;
+
+  /* Estado positivo / disponible: stock disponible, confirmación o mensaje OK. */
+  --success: #4e8d63;
+
+  /* Estado de advertencia: pocas unidades, aviso o nota de atención. */
+  --warning: #e0a938;
+
+  /* Estado de error / agotado: estilo sin stock o error de validación. */
+  --danger: #b84a39;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: var(--fw-regular);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+}
