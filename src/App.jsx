@@ -8,6 +8,7 @@ import HorarioUbicacion from "./components/HorarioUbicacion/HorarioUbicacion";
 import Reservas from "./components/Reservas/Reservas";
 import Footer from "./components/Footer/Footer";
 import MenuPage from "./components/Menu/Menu";
+import WhatsappFloat from "./components/WhatsappFloat/WhatsappFloat";
 
 function HomePage() {
   return (
@@ -31,6 +32,7 @@ function App() {
         <Route path="/menu" element={<MenuPage />} />
       </Routes>
       <Footer />
+      <WhatsappFloat />
     </BrowserRouter>
   );
 }
